@@ -1,31 +1,11 @@
-/* Homepage only (src/pages/index.astro). Every class is hx- prefixed so nothing here can reach other pages.
+/* Homepage only (src/pages/index.astro). The hero is a scroll story: see "Hero as a scroll story" below. Every class is hx- prefixed so nothing here can reach other pages.
    Tokens come from site.css. Behaviour lives in home.js. */
 
-/* ── Hero: headline, then a 3D stack of real screens; side by side from 1024px ── */
-.hx-hero.hero0 { padding: 34px var(--gut) 56px; }
-.hx-hero h1 { font: 600 clamp(46px, 13.4vw, 168px)/.94 var(--head); letter-spacing: -.035em; margin-top: 14px; max-width: 15ch; }
-.hx-hero h1 .w, .hx-hero h1 .wi { color: inherit; }
-.hx-copy .page-sub { margin-top: 28px; max-width: 46ch; }
-.hx-copy .cred { margin-top: 18px; }
-.hx-copy .stats { margin-top: 34px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.hx-copy .stats div { display: block; border: 0; padding: 10px 8px 0 0; }
-.hx-copy .stats b { font-size: clamp(38px, 4.4vw, 60px); }
-.hx-copy .stats span { font-size: 13px; }
-.hx-stage { position: relative; margin: 30px 0 0; perspective: 1300px; padding-top: 30%; }
-.hx-stack { position: relative; aspect-ratio: 16 / 10; width: 86%; transform-style: preserve-3d; --t: 1; --s: 1; --px: 0; --py: 0;
-  transform: rotateX(calc(var(--t) * 20deg + var(--py) * 1deg)) rotateY(calc(var(--t) * -16deg + var(--px) * 1deg)) rotateZ(calc(var(--t) * 3deg)); }
-.hx-layer { position: absolute; inset: 0; margin: 0; border-radius: 8px; overflow: hidden; border: 1px solid var(--line); background: var(--card); box-shadow: 0 30px 60px -20px rgba(0,0,0,.7); }
-.hx-layer img, .hx-layer video { width: 100%; height: 100%; object-fit: cover; object-position: left top; }
-.hx-l2 { transform: translate3d(calc(var(--s) * 5%), calc(var(--s) * -25%), calc(var(--s) * -40px)); filter: brightness(.85); }
-.hx-l3 { transform: translate3d(calc(var(--s) * 10%), calc(var(--s) * -50%), calc(var(--s) * -80px)); filter: brightness(.7); }
-.hx-tag { position: absolute; left: 10px; top: 8px; font: 600 11px var(--sans); letter-spacing: .1em; text-transform: uppercase; padding: 4px 9px; border-radius: 999px; background: rgba(20,21,23,.85); }
-.hx-cap { position: absolute; left: 8px; bottom: 8px; display: flex; align-items: center; gap: 8px; padding: 6px 11px; border-radius: 999px; background: rgba(20,21,23,.86); font-size: 12px; }
+/* ── Small shared marks (live dot) ── */
 .hx-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--wire); flex: none; }
 .hx-dot.pulse { position: relative; }
 .motion .hx-dot.pulse::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: var(--wire); animation: hx-ping 1.8s var(--ease) infinite; }
 @keyframes hx-ping { 0% { transform: scale(1); opacity: .7; } 80%, 100% { transform: scale(2.6); opacity: 0; } }
-.motion .hx-stack.pre { --s: 2.4; --t: 1.6; opacity: 0; }
-.motion .hx-stack.assemble, .motion .hx-stack.assemble .hx-layer { transition: opacity .6s var(--ease), transform 1.4s var(--ease); }
 
 /* ── What we build: tabs over device frames ── */
 .hx-tabs { display: flex; gap: 6px; margin-top: 26px; overflow-x: auto; scrollbar-width: none; margin-inline: calc(var(--gut) * -1); padding-inline: var(--gut); }
@@ -152,21 +132,7 @@
   .hx-plist { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 40px; }
   .hx-reach { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
-@media (min-width: 1024px) {
-  .hx-hero.hero0 { display: grid; grid-template-columns: minmax(0, 11fr) minmax(0, 10fr); column-gap: 56px; align-items: center; padding-block: 64px 90px; padding-inline: var(--gut); }
-  .hx-hero h1 { font-size: clamp(64px, 6.2vw, 116px); }
-  .hx-head, .hx-copy { grid-column: 1; }
-  .hx-stage { grid-column: 2; grid-row: 1 / span 2; margin: 0; }
-  .hx-stage .hx-stack { width: 92%; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .hx-stack { --t: .6; --s: .8; }
-}
 
-/* The hero is the centred content box itself; its navy runs to the screen edges. */
-.hx-hero.dark { box-shadow: 0 0 0 100vmax var(--bp); clip-path: inset(0 -100vmax); }
-.hx-copy .rise-art { margin-top: 30px; }
-.hx-copy .rise-art + .stats { margin-top: 10px; border-top: 0; }
 
 .hx-line { color: var(--ink-2); font-size: 15px; margin-top: -4px; }
 
@@ -193,3 +159,86 @@
 .hx-focus h3 { font: 600 clamp(28px, 3vw, 40px)/1.05 var(--head); letter-spacing: -.02em; margin-top: 10px; max-width: 26ch; }
 .hx-focus .shield-attack { margin: 0; }
 @media (min-width: 1024px) { .hx-focus { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: end; column-gap: 48px; } .hx-focus .hx-links { grid-column: 1 / -1; } }
+
+/* ── Hero as a scroll story (HeroStory.astro, home-story.js), 2026-12. Navy blueprint stage; every line of the old hero is kept:
+   eyebrow (now the lit "Rise with Robust Tech" line), H1, intro, credibility line, buttons, rising bars, stats. */
+.rs-hero { position: relative; background-color: #0E1B2E; background-image: linear-gradient(rgba(140, 170, 210, .07) 1.5px, transparent 1.5px), linear-gradient(90deg, rgba(140, 170, 210, .07) 1.5px, transparent 1.5px); background-size: 44px 44px; background-position: center; color: var(--ink); }
+.rs-hero .rs-track { height: 300vh; position: relative; }
+.rs-hero .rs-stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; display: flex; flex-direction: column; padding-top: 88px; padding-bottom: 20px; }
+.rs-hero .rs-grid { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(20px, 3.5vw, 48px); align-items: center; }
+.rs-hero .rs-copy { position: relative; z-index: 2; }
+
+/* the tagline: Rirote = RIse · RObust · TEch */
+.rs-hero .rs-tag { font: 700 clamp(15px, 1.25vw, 18px) var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-2); margin: 0 0 14px; }
+.rs-hero .rs-tag::before { display: none; }
+.rs-hero .rs-word { transition: color .35s; }
+.rs-hero .rs-word b { color: var(--wire); }
+.rs-hero .rs-word.on { color: var(--ink); }
+.rs-hero .rs-word.on b { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 5px; }
+.rs-hero h1 { font-family: var(--head); font-weight: 700; font-stretch: 75%; letter-spacing: -.01em; font-size: clamp(40px, 4.1vw, 62px); line-height: .96; margin: 0 0 18px; max-width: 20ch; }
+
+/* one panel per beat, stacked in one cell so the column never jumps */
+.rs-panels { display: grid; margin-bottom: 22px; }
+.rs-panel { grid-area: 1 / 1; opacity: 0; transform: translateY(10px); transition: opacity .35s, transform .35s var(--ease); pointer-events: none; }
+.rs-hero[data-b="0"] .rs-panel[data-b="0"], .rs-hero[data-b="1"] .rs-panel[data-b="1"], .rs-hero[data-b="2"] .rs-panel[data-b="2"] { opacity: 1; transform: none; pointer-events: auto; }
+.rs-panel .page-sub { margin: 0; max-width: 52ch; }
+.rs-panel .cred { margin: 0 0 6px; }
+.rs-panel .rise-art { height: 54px; margin-top: 30px; }
+.rs-panel .stats { margin-top: 8px; }
+.rs-panel .rs-tech { font-size: 19px; color: var(--ink); max-width: 40ch; margin: 0; }
+.rs-panel .rs-tech b { color: var(--wire); }
+.rs-hero .cta-row { margin: 0; }
+
+.rs-hero .rs-art { position: relative; height: 100%; min-height: 0; }
+.rs-hero .rs-art svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+/* laptops: the scene may spill up, down and right, but never left under the copy (short screens pushed the stats behind the desk) */
+@media (min-width: 900px) { .rs-hero .rs-art svg { clip-path: inset(-100vh -100vw -100vh 0); } }
+/* the desk front stays dark so the copy over it reads */
+.rs-hero #rsDeskFront { fill: #15253D; stroke: #31476A; }
+.rs-hero #rsDeskTop { fill: #C3CEDB; stroke: #31476A; }
+/* on navy the R's outline, arms and feet turn light so it still reads */
+.rs-hero .rm-r, .rs-hero .rm-armL, .rs-hero .rm-armR path { stroke: #F4F7FA; }
+.rs-hero .rm-foot { fill: #F4F7FA; }
+
+@media (max-width: 899px) {
+  .rs-hero .rs-track { height: 290vh; }
+  .rs-hero .rs-stage { padding-top: 70px; padding-bottom: 72px; }
+  .rs-hero .rs-grid { grid-template-columns: 1fr; grid-template-rows: auto minmax(0, 1fr); align-items: stretch; gap: 4px; }
+  .rs-hero .rs-tag { font-size: 13px; margin-bottom: 8px; }
+  .rs-hero h1 { font-size: clamp(34px, 10vw, 48px); margin-bottom: 12px; max-width: none; }
+  .rs-hero .rs-copy { display: flex; flex-direction: column; }
+  .rs-hero .cta-row { order: 2; margin-bottom: 14px; }
+  .rs-panels { order: 3; }
+  .rs-panels { margin-bottom: 12px; }
+  .rs-panel .page-sub { font-size: 15px; line-height: 1.45; }
+  .rs-panel .cred { font-size: 15px; }
+  .rs-panel .rise-art { display: none; } /* decorative (aria-hidden); the R itself carries the rise on phones */
+  .rs-panel .rise-art svg { width: 16px; height: 16px; }
+  .rs-panel .stats { margin-top: 4px; }
+  .rs-panel .stats b { font-size: 30px; }
+  .rs-panel .stats span { font-size: 12px; }
+  .rs-panel .rs-tech { font-size: 16px; }
+  .rs-hero .cta-row { gap: 8px; }
+  .rs-hero .cta-row a { min-height: 44px; padding: 0 16px; font-size: 15px; flex: 1; }
+}
+@media (prefers-reduced-motion: reduce) { .rs-panel, .rs-hero .rs-word { transition: none; } }
+/* short phones (iPhone SE and similar): tighter copy so the scene keeps room */
+@media (max-width: 899px) and (max-height: 720px) {
+  .rs-hero .rs-stage { padding-top: 64px; }
+  .rs-hero .rs-tag { margin-bottom: 4px; }
+  .rs-hero h1 { font-size: 29px; margin-bottom: 8px; }
+  .rs-hero .cta-row { margin-bottom: 8px; }
+  .rs-hero .cta-row a { min-height: 40px; }
+  .rs-panel .page-sub, .rs-panel .cred, .rs-panel .rs-tech { font-size: 13.5px; line-height: 1.4; }
+  .rs-panel .stats b { font-size: 24px; }
+}
+
+/* ── "Start with us": the monitor scene above the three stage rows (home-story.js) ── */
+.pt-scene { height: 250px; margin: 22px 0 0; }
+.pt-scene svg { display: block; width: 100%; height: 100%; overflow: hidden; }
+.hx-ladder li { transition: opacity .3s; }
+.hx-ladder.has-scene li { opacity: .45; }
+.hx-ladder li.lit { opacity: 1; }
+.hx-ladder li.lit b { color: var(--wire); }
+@media (max-width: 759px) { .pt-scene { height: 180px; } }
+@media (prefers-reduced-motion: reduce) { .hx-ladder li { transition: none; } }

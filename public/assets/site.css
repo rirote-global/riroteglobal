@@ -95,7 +95,7 @@ ul, ol[class] { padding: 0; }
 h1, h2, h3 { text-wrap: balance; }
 .h-lg, .section-title, .h2s { font: 600 clamp(42px, 9vw, 104px)/.94 var(--head); letter-spacing: -.03em; }
 .h-lg { margin-top: 12px; }
-.section-title span, .page-title span, .hero0 h1 span { color: var(--wire); }
+.section-title span, .page-title span { color: var(--wire); }
 .section-sub, .lead { color: var(--ink-2); margin-top: 16px; max-width: 58ch; font-size: 18px; }
 .lead a { color: var(--ink); }
 .section-line { display: none; }
@@ -127,9 +127,6 @@ h1, h2, h3 { text-wrap: balance; }
 .crumbs [aria-current] { color: var(--ink); }
 .hero-note { color: var(--ink-2); font-size: 15px; margin-top: 14px; }
 
-/* ── Homepage hero (replaced in the homepage phase) ── */
-.hero0 { padding: clamp(36px, 6vw, 96px) 0 24px; }
-.hero0 h1 { font: 600 clamp(46px, 11vw, 140px)/.94 var(--head); letter-spacing: -.035em; margin: 14px 0 18px; max-width: 15ch; }
 .cred { margin-top: 16px; font-size: 18px; color: var(--ink); max-width: 58ch; padding-left: 14px; border-left: 2px solid var(--wire); }
 .hero-grid { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, .7fr); gap: clamp(24px, 4vw, 56px); align-items: end; }
 .rise-art { position: relative; display: flex; align-items: flex-end; gap: 3%; height: clamp(160px, 20vw, 280px); }
@@ -449,7 +446,7 @@ footer { border-top: 1px solid var(--line); color: var(--ink-2); padding-block: 
 .w, .wi { color: inherit !important; }
 .split .wi { transform: translateY(108%); transition: transform .8s var(--ease); transition-delay: calc(var(--i) * 45ms); }
 .split.rise .wi { transform: none; }
-.js .hero0 h1:not(.split), .js .page-title:not(.split) { visibility: hidden; animation: title-failsafe 0s 1.2s forwards; }
+.js .page-title:not(.split) { visibility: hidden; animation: title-failsafe 0s 1.2s forwards; }
 @keyframes title-failsafe { to { visibility: visible; } }
 
 /* ── Page transitions ── */
@@ -672,7 +669,7 @@ footer { border-top: 1px solid var(--line); color: var(--ink-2); padding-block: 
   html { scroll-behavior: auto; }
   .js [data-reveal], .js .prow[data-reveal] .prow-text, .js .prow[data-reveal] .big-pts li { opacity: 1; transform: none; }
   .js .prow[data-reveal] .prow-shot { clip-path: none; }
-  .js .hero0 h1:not(.split), .js .page-title:not(.split) { visibility: visible; }
+  .js .page-title:not(.split) { visibility: visible; }
   .path::before { transform: none; }
   .prow-shot img { animation: none; }
   .dock { transition: none; }
@@ -680,7 +677,7 @@ footer { border-top: 1px solid var(--line); color: var(--ink-2); padding-block: 
 @media print {
   #navbar, footer, .dock, .lr-noprint, .skip-link, .consent { display: none !important; }
   .split .wi { transform: none !important; transition: none !important; }
-  .page-title, .hero0 h1 { visibility: visible !important; animation: none !important; }
+  .page-title { visibility: visible !important; animation: none !important; }
   .lr .band { padding-block: 18px; }
   .lr .sec-h { break-after: avoid; }
   .lr-run, .lr-checks li, .lr-table tr { break-inside: avoid; }
@@ -1339,3 +1336,25 @@ footer { background: #0B1626; }
 /* Products: the ticks become plain dashes */
 .ps-pts li::before { width: 10px; height: 2px; top: 12px; border-radius: 0; background: var(--wire); }
 .ps-pts li { padding-left: 22px; }
+
+/* ── The R's moments (rmascot.js), 2026-12: contact summit, form sent, 404 ── */
+.summit-note.m3-note::before { display: none; }
+.summit-note .m3-summit { width: 58px; height: 55px; flex: none; overflow: visible; }
+.js .reached .summit-note .m3-summit { animation: m3-hop .7s cubic-bezier(.3, 1.6, .5, 1) .25s both; }
+@keyframes m3-hop { 0% { transform: translateY(24px) scale(.6); opacity: 0; } 60% { transform: translateY(-10px) scale(1.05); opacity: 1; } 100% { transform: none; } }
+.contact-status.m3-sent { display: flex; align-items: center; gap: 14px; }
+.m3-cheer { width: 64px; height: 60px; flex: none; overflow: visible; animation: m3-hop .7s cubic-bezier(.3, 1.6, .5, 1) both; }
+/* on navy the R's navy outline, arms and feet turn light so it still reads */
+:is(.dark, .dkband, .page-hero) .rm .rm-r, :is(.dark, .dkband, .page-hero) .rm .rm-armL, :is(.dark, .dkband, .page-hero) .rm .rm-armR path,
+.nf-r .rm-r, .nf-r .rm-armL, .nf-r .rm-armR path { stroke: #F4F7FA; }
+:is(.dark, .dkband, .page-hero) .rm .rm-foot, .nf-r .rm-foot { fill: #F4F7FA; }
+/* 404: the lost R right of the big number on laptops, under the links on phones */
+.page-hero.nf { position: relative; }
+.nf-r { position: absolute; right: max(var(--gut), calc((100% - var(--max)) / 2 + var(--gut))); top: 50%; transform: translateY(-50%); width: clamp(220px, 26vw, 360px); pointer-events: none; }
+.nf-r svg { display: block; width: 100%; height: auto; overflow: visible; }
+.page-hero.nf .hero-content { max-width: min(760px, 62%); }
+@media (max-width: 899px) {
+  .nf-r { position: static; transform: none; width: 220px; margin: 28px auto 0; }
+  .page-hero.nf .hero-content { max-width: none; }
+}
+@media (prefers-reduced-motion: reduce) { .js .reached .summit-note .m3-summit, .m3-cheer { animation: none; } }

@@ -1,0 +1,110 @@
+---
+// Homepage hero as a scroll story (2026-12): "Rise with Robust Tech", one word per beat.
+//   Rise   → the R is sketched on a blueprint and pops up (plays on load); the intro paragraph.
+//   Robust → it hops into the laptop, the lid shuts, the checklist ticks, "Shipped"; the credibility line, bars, stats.
+//   Tech   → the laptop opens on the real ANGARAA site, a new order lands, the R splits into Website / Web app /
+//            AI tool holding real screens; it leads into "What we build".
+// Every line of the old hero is here unchanged (eyebrow, H1, intro, credibility line, buttons, bars, stats).
+// The drawing is decorative (aria-hidden); behaviour: /assets/rmascot.js + /assets/home-story.js, styles: home.css.
+// Built from the approved prototype in prototype/r-mascot (option 4).
+interface Stat { value: string; label: string }
+interface Props { stats: Stat[] }
+const { stats } = Astro.props;
+const bars = [10, 14, 12, 19, 16, 24, 21, 30, 27, 36, 32, 43, 39, 51, 47, 60, 56, 70, 66, 82, 78, 100];
+---
+<section class="rs rs-hero dark" id="start" data-b="0">
+  <div class="rs-track">
+    <div class="rs-stage">
+      <div class="wrap rs-grid">
+        <div class="rs-copy">
+          <p class="eyebrow rs-tag"><span class="rs-word" data-b="0"><b>Ri</b>se</span> with <span class="rs-word" data-b="1"><b>Ro</b>bust</span> <span class="rs-word" data-b="2"><b>Te</b>ch</span></p>
+          <h1>We build websites, web apps and AI tools for businesses that need them to work.</h1>
+          <div class="rs-panels">
+            <div class="rs-panel" data-b="0"><p class="page-sub">We build websites and business software, add AI that works with your data, and connect your ERP to your tools. A team in Jaipur, working with clients in India, the US and the Middle East.</p></div>
+            <div class="rs-panel" data-b="1">
+              <p class="cred">Built by engineers who worked at multinational companies, for clients around the world.</p>
+              <div class="rise-art" aria-hidden="true">{bars.map((h, i) => <i style={`--h:${h};--i:${i}`}></i>)}<svg viewBox="12 8 43 48" width="26" height="29"><defs><linearGradient id="rg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#0077b6"/><stop offset="1" stop-color="#00d4ff"/></linearGradient></defs><path fill="url(#rg)" fill-rule="evenodd" d="M13 9H37C46.9 9 54 15.8 54 24.8C54 31.4 50.2 36.7 44.4 39L54 55H41.6L33.4 40.6H25V55H13ZM33.5 15.5L42.6 26.4H36.9V32.8H30.1V26.4H24.4Z"/></svg></div>
+              <div class="stats" aria-label="Rirote Global in numbers">
+                {stats.map((s) => <div><b data-count>{s.value}</b><span>{s.label}</span></div>)}
+              </div>
+            </div>
+            <div class="rs-panel" data-b="2"><p class="rs-tech"><b>Tech.</b> Live for your customers as a website, a web app or an AI tool.</p></div>
+          </div>
+          <div class="cta-row">
+            <a href="#contact" class="btn-primary">Start a project</a>
+            <a href="#work" class="btn-outline">See the work</a>
+          </div>
+        </div>
+        <div class="rs-art" aria-hidden="true">
+          <svg viewBox="60 300 880 680" preserveAspectRatio="xMidYMax meet">
+            <defs>
+              <symbol id="rsMark" viewBox="0 0 64 64"><path fill-rule="evenodd" d="M13 9H37C46.9 9 54 15.8 54 24.8C54 31.4 50.2 36.7 44.4 39L54 55H41.6L33.4 40.6H25V55H13ZM33.5 15.5L42.6 26.4H36.9V32.8H30.1V26.4H24.4Z"/></symbol>
+              <clipPath id="rsClip" clipPathUnits="userSpaceOnUse"><rect id="rsClipR"/></clipPath>
+            </defs>
+            <g id="rsCam">
+            <!-- the desk -->
+            <path id="rsDeskFront" d="M-2000,800 H3000 V2400 H-2000Z" fill="#C3CEDB" stroke="#0E1B2E" stroke-width="5"/>
+            <path id="rsDeskTop" d="M-2000,768 H3000 V800 H-2000Z" fill="#E6EDF4" stroke="#0E1B2E" stroke-width="5"/>
+            <!-- RISE: blueprint, pencil, ruler -->
+            <g id="rsD1">
+              <path d="M300,770 L330,742 H690 L720,770Z" fill="#1E6FB4" stroke="#0E1B2E" stroke-width="5" stroke-linejoin="round"/>
+              <path d="M360,744 L346,768 M420,744 L414,768 M480,744 L478,768 M540,744 L542,768 M600,744 L606,768 M660,744 L672,768 M322,756 H698" stroke="#5FA4DD" stroke-width="2"/>
+              <g transform="translate(500 757) scale(1 .22)"><path id="rsSketch" fill="none" stroke="#fff" stroke-width="1.4" pathLength="1" stroke-dasharray="1 1" transform="translate(-134 -128) scale(4)" d="M13 9H37C46.9 9 54 15.8 54 24.8C54 31.4 50.2 36.7 44.4 39L54 55H41.6L33.4 40.6H25V55H13ZM33.5 15.5L42.6 26.4H36.9V32.8H30.1V26.4H24.4Z"/></g>
+              <g transform="translate(810 752) rotate(-8)"><rect x="-90" y="-10" width="160" height="20" rx="3" fill="#F6C343" stroke="#0E1B2E" stroke-width="4"/><path d="M70,-10 L98,0 L70,10Z" fill="#F4E3C1" stroke="#0E1B2E" stroke-width="4" stroke-linejoin="round"/><rect x="-104" y="-10" width="16" height="20" rx="4" fill="#F4A3B8" stroke="#0E1B2E" stroke-width="4"/></g>
+              <g transform="translate(180 756) rotate(4)"><rect x="-80" y="-12" width="160" height="22" rx="3" fill="#fff" stroke="#0E1B2E" stroke-width="4"/><path d="M-64,-12 v9 M-48,-12 v6 M-32,-12 v9 M-16,-12 v6 M0,-12 v9 M16,-12 v6 M32,-12 v9 M48,-12 v6 M64,-12 v9" stroke="#0E1B2E" stroke-width="2.5"/></g>
+            </g>
+            <!-- ROBUST: checklist -->
+            <g id="rsD2" opacity="0" transform="translate(220 640) rotate(-4)">
+              <rect x="-78" y="-110" width="156" height="226" rx="12" fill="#C8955B" stroke="#0E1B2E" stroke-width="5"/>
+              <rect x="-62" y="-90" width="124" height="190" rx="4" fill="#fff" stroke="#0E1B2E" stroke-width="4"/>
+              <rect x="-26" y="-122" width="52" height="24" rx="6" fill="#4B5B73" stroke="#0E1B2E" stroke-width="4"/>
+              <g stroke="#0E1B2E" stroke-width="4" fill="#fff"><rect x="-48" y="-62" width="22" height="22" rx="4"/><rect x="-48" y="-14" width="22" height="22" rx="4"/><rect x="-48" y="34" width="22" height="22" rx="4"/></g>
+              <g fill="#C3CEDB"><rect x="-16" y="-58" width="62" height="12" rx="6"/><rect x="-16" y="-10" width="52" height="12" rx="6"/><rect x="-16" y="38" width="58" height="12" rx="6"/></g>
+              <g stroke="#00708A" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                <path class="rs-tick" d="M-44,-52 l7,8 l16,-20" pathLength="1" stroke-dasharray="1 1"/><path class="rs-tick" d="M-44,-4 l7,8 l16,-20" pathLength="1" stroke-dasharray="1 1"/><path class="rs-tick" d="M-44,44 l7,8 l16,-20" pathLength="1" stroke-dasharray="1 1"/>
+              </g>
+            </g>
+            <!-- coasters for the three ways (TECH) -->
+            <g id="rsD3" opacity="0" fill="#fff" stroke="#0E1B2E" stroke-width="5"><ellipse cx="230" cy="772" rx="92" ry="14"/><ellipse cx="500" cy="772" rx="92" ry="14"/><ellipse cx="770" cy="772" rx="92" ry="14"/></g>
+            <!-- laptop screen (behind the R) -->
+            <g id="rsLap" opacity="0">
+              <g id="rsScreen">
+                <rect x="-176" y="-236" width="352" height="236" rx="16" fill="#C3CEDB" stroke="#0E1B2E" stroke-width="5"/>
+                <rect x="-158" y="-218" width="316" height="200" rx="6" fill="#22344F" stroke="#0E1B2E" stroke-width="4"/>
+                <g id="rsSite" opacity="0"><image href="/assets/home/angaraa-live.webp" x="-158" y="-218" width="316" height="200" preserveAspectRatio="xMidYMin slice"/><rect x="-158" y="-218" width="316" height="200" rx="6" fill="none" stroke="#0E1B2E" stroke-width="4"/><g id="rsBars"></g></g>
+              </g>
+            </g>
+            <!-- twins -->
+            <g id="rsTw1" opacity="0"></g><g id="rsTw2" opacity="0"></g>
+            <!-- the R -->
+            <g id="rsWrap"><g id="rsHero"></g></g>
+            <!-- laptop base + peeking eyes -->
+            <g id="rsLapF" opacity="0">
+              <g id="rsPeek" opacity="0"><ellipse cx="-22" cy="-30" rx="15" ry="13" fill="#fff" stroke="#0E1B2E" stroke-width="4"/><ellipse cx="22" cy="-30" rx="15" ry="13" fill="#fff" stroke="#0E1B2E" stroke-width="4"/><circle cx="-19" cy="-28" r="6" fill="#0E1B2E"/><circle cx="25" cy="-28" r="6" fill="#0E1B2E"/></g>
+              <path d="M-204,0 H204 L228,26 H-228Z" fill="#C3CEDB" stroke="#0E1B2E" stroke-width="5" stroke-linejoin="round"/>
+              <rect id="rsShut" x="-182" y="-18" width="364" height="18" rx="6" fill="#C3CEDB" stroke="#0E1B2E" stroke-width="5" opacity="0"/>
+            </g>
+            <!-- stamp, toast, labels -->
+            <g id="rsStamp" opacity="0">
+              <path d="M0,-70 L16,-50 L42,-56 L44,-30 L68,-20 L56,4 L70,26 L46,38 L42,64 L16,58 L0,78 L-16,58 L-42,64 L-46,38 L-70,26 L-56,4 L-68,-20 L-44,-30 L-42,-56 L-16,-50Z" fill="#F6C343" stroke="#0E1B2E" stroke-width="5" stroke-linejoin="round"/>
+              <text y="2" text-anchor="middle" font-size="28" font-weight="700" fill="#0E1B2E" font-family="Instrument Sans, system-ui, sans-serif">SHIPPED</text>
+              <text y="27" text-anchor="middle" font-size="15" font-weight="700" fill="#0E1B2E" font-family="Instrument Sans, system-ui, sans-serif">tested ✓</text>
+            </g>
+            <g id="rsToast" opacity="0">
+              <rect x="-140" y="-34" width="280" height="68" rx="16" fill="#fff" stroke="#0E1B2E" stroke-width="5"/>
+              <circle cx="-104" cy="0" r="19" fill="#4FB37C" stroke="#0E1B2E" stroke-width="4"/><path d="M-113,0 l6,7 l13,-14" stroke="#fff" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+              <text x="-74" y="-4" font-size="19" font-weight="700" fill="#0E1B2E" font-family="Instrument Sans, system-ui, sans-serif">New order</text>
+              <text x="-74" y="18" font-size="14" font-weight="600" fill="#4B5B73" font-family="Instrument Sans, system-ui, sans-serif">from your website · just now</text>
+            </g>
+            <g class="rsLbl" id="rsL0" opacity="0"><rect x="-118" y="-38" width="236" height="76" rx="16" fill="#fff" stroke="#0E1B2E" stroke-width="5"/><text y="10" text-anchor="middle" font-size="30" font-weight="700" fill="#0E1B2E" font-family="Instrument Sans, system-ui, sans-serif">Website</text></g>
+            <g class="rsLbl" id="rsL1" opacity="0"><rect x="-118" y="-38" width="236" height="76" rx="16" fill="#fff" stroke="#0E1B2E" stroke-width="5"/><text y="10" text-anchor="middle" font-size="30" font-weight="700" fill="#0E1B2E" font-family="Instrument Sans, system-ui, sans-serif">Web app</text></g>
+            <g class="rsLbl" id="rsL2" opacity="0"><rect x="-118" y="-38" width="236" height="76" rx="16" fill="#fff" stroke="#0E1B2E" stroke-width="5"/><text y="10" text-anchor="middle" font-size="30" font-weight="700" fill="#0E1B2E" font-family="Instrument Sans, system-ui, sans-serif">AI tool</text></g>
+            <g class="rs-shot" opacity="0"><rect x="-86" y="-58" width="172" height="116" rx="10" fill="#C3CEDB" stroke="#0E1B2E" stroke-width="5"/><image href="/assets/home/angaraa-live.webp" x="-76" y="-48" width="152" height="96" preserveAspectRatio="xMidYMid slice"/><rect x="-76" y="-48" width="152" height="96" fill="none" stroke="#0E1B2E" stroke-width="3"/></g><g class="rs-shot" opacity="0"><rect x="-86" y="-58" width="172" height="116" rx="10" fill="#C3CEDB" stroke="#0E1B2E" stroke-width="5"/><image href="/assets/home/reel.webp" x="-76" y="-48" width="152" height="96" preserveAspectRatio="xMidYMid slice"/><rect x="-76" y="-48" width="152" height="96" fill="none" stroke="#0E1B2E" stroke-width="3"/></g><g class="rs-shot" opacity="0"><rect x="-86" y="-58" width="172" height="116" rx="10" fill="#C3CEDB" stroke="#0E1B2E" stroke-width="5"/><image href="/assets/products/rirote-vision/editor.webp" x="-76" y="-48" width="152" height="96" preserveAspectRatio="xMidYMid slice"/><rect x="-76" y="-48" width="152" height="96" fill="none" stroke="#0E1B2E" stroke-width="3"/></g>
+            <g id="rsBurst" fill="#F6C343" stroke="#0E1B2E" stroke-width="3"></g>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
