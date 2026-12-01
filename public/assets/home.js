@@ -1,49 +1,11 @@
-// Homepage behaviour (src/pages/index.astro): the 3D hero stack, the reel caption, the "What we build" tabs and
-// the work gallery. Everything degrades: without JS the stack is still, every showcase panel shows and the
-// gallery is a plain horizontal scroller. Under reduced motion nothing moves on its own.
+// Homepage behaviour (src/pages/index.astro): the "What we build" tabs and the work gallery (the hero story lives in
+// home-story.js). Everything degrades: without JS every showcase panel shows and the gallery is a plain horizontal
+// scroller. Under reduced motion nothing moves on its own.
 (function () {
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   var motion = !reduced && 'IntersectionObserver' in window;
   if (motion) document.documentElement.classList.add('motion');
   var $$ = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
-
-  // ── Hero stack: assembles once, flattens as the page scrolls, follows the pointer on desktop ──
-  var stack = document.getElementById('hx-stack'), stage = document.getElementById('hx-stage');
-  if (stack && motion) {
-    stack.classList.add('pre');
-    setTimeout(function () {
-      stack.classList.add('assemble');
-      stack.classList.remove('pre');
-      setTimeout(function () { stack.classList.remove('assemble'); }, 1500);
-    }, 350);
-    var flatTick = false;
-    var flat = function () {
-      flatTick = false;
-      var r = stage.getBoundingClientRect();
-      var p = Math.min(1, Math.max(0, (window.innerHeight * 0.55 - r.top) / (window.innerHeight * 0.9)));
-      stack.style.setProperty('--t', (1 - p).toFixed(3));
-      stack.style.setProperty('--s', (1 - p * 0.8).toFixed(3));
-    };
-    window.addEventListener('scroll', function () { if (!flatTick) { flatTick = true; requestAnimationFrame(flat); } }, { passive: true });
-    flat();
-    if (fine) {
-      stage.addEventListener('pointermove', function (e) {
-        var r = stage.getBoundingClientRect();
-        stack.style.setProperty('--px', (((e.clientX - r.left) / r.width - 0.5) * 12).toFixed(2));
-        stack.style.setProperty('--py', ((0.5 - (e.clientY - r.top) / r.height) * 10).toFixed(2));
-      });
-      stage.addEventListener('pointerleave', function () { stack.style.setProperty('--px', 0); stack.style.setProperty('--py', 0); });
-    }
-  }
-
-  // ── Reel: caption follows its four 3.2 s cuts; under reduced motion it waits for a tap ──
-  var reel = document.getElementById('hx-reel'), reelCap = document.getElementById('hx-reel-cap');
-  if (reel) {
-    var cuts = ['ERPTick · service tickets', 'RIROTE VISION · make a video', 'RIROTE VISION · the timeline', 'ERPTick · quotations'];
-    reel.addEventListener('timeupdate', function () { reelCap.textContent = cuts[Math.min(3, Math.floor(reel.currentTime / 3.2))]; });
-    if (reduced) { reel.removeAttribute('autoplay'); reel.pause(); reel.controls = true; reel.removeAttribute('aria-hidden'); }
-  }
 
   // ── What we build: tabs with arrow keys and a swipe on the panel; the panel slides in from the side moved to ──
   $$('[data-hx-tabs]').forEach(function (box) {

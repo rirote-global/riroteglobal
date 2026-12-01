@@ -56,7 +56,7 @@
     el.classList.add('split');
   }
   if (!reduced && 'IntersectionObserver' in window) {
-    $$('.hero0 h1, .page-title').forEach(function (el) {
+    $$('.page-title').forEach(function (el) {
       splitWords(el);
       requestAnimationFrame(function () { requestAnimationFrame(function () { el.classList.add('rise'); }); });
     });
@@ -286,6 +286,7 @@
         form.reset();
         syncHint();
         setStatus('Thanks, your message has been sent. We will get back to you as soon as we can.', 'success');
+        document.dispatchEvent(new CustomEvent('rg:sent')); // rmascot.js: the R cheers beside this message
       });
     }).catch(function () {
       // What the visitor typed stays in the form so they can retry.
