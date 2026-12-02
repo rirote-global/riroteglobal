@@ -18,8 +18,8 @@ const seo = {
   ],
 };
 const usedProblems = PROBLEMS.filter((p) => CASES.some((c) => c.tags.includes(p.id)));
-// NimNim leads (the fullest story), ANGARAA next (live site), then the rest in data order.
-const lead = ['nimnim', 'angaraa-charcoal-website'];
+// NimNim leads (the fullest story), then the live sites ANGARAA and MajesTEA, then the rest in data order.
+const lead = ['nimnim', 'angaraa-charcoal-website', 'majestea-marketing-website'];
 const rank = (slug: string) => (lead.includes(slug) ? lead.indexOf(slug) : lead.length);
 const ordered = [...CASES].sort((a, b) => rank(a.slug) - rank(b.slug));
 const bars = [10, 14, 12, 19, 16, 24, 21, 30, 27, 36, 32, 43, 39, 51, 47, 60, 56, 70, 66, 82, 78, 100];

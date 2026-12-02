@@ -11,6 +11,7 @@ const tones: Record<string, string> = { 'high-traffic-ecommerce-platform': 'viol
 const lines: Record<string, string> = {
   nimnim: 'Six live apps stabilised, rebuilt and protected, including stopping a fake sign-up attack, while customers kept ordering.',
   'angaraa-charcoal-website': 'Designed and developed by us, on Astro.',
+  'majestea-marketing-website': 'Redesigned and rebuilt by us, on Astro.',
 };
 ---
 <article class:list={['wk-card', { featured }]} data-item data-tags={c.tags.join(' ')} data-reveal>
@@ -23,6 +24,7 @@ const lines: Record<string, string> = {
       </div>
     )}
     {c.slug === 'angaraa-charcoal-website' && <img class="wk-shot" src="/assets/home/angaraa-live.webp" alt="" width="1440" height="900" loading="lazy" decoding="async">}
+    {c.slug === 'majestea-marketing-website' && <img class="wk-shot" src="/assets/home/majestea-live.webp" alt="" width="1440" height="900" loading="lazy" decoding="async">}
     {c.slug === 'unified-erp-service-platform' && <InfraDiagram />}
     {c.slug === 'multi-service-delivery-platform' && <DeliveryIllustration />}
     {tones[c.slug] && <span class:list={['wk-num', tones[c.slug], { long: c.results[0][0].length > 5 }]}><b>{c.results[0][0]}</b><small>{c.results[0][1]}</small></span>}
