@@ -1,0 +1,76 @@
+{
+  "site": "http://localhost:4701",
+  "checkedAt": "2026-12-02T10:33:31.289Z",
+  "tool": "scripts/launch-report.mjs with Lighthouse 12.2.1 (median of 3 runs)",
+  "site_files": {
+    "https": false,
+    "robots": false,
+    "aiCrawlersAllowed": false,
+    "blockedBots": [],
+    "sitemap": false,
+    "sitemapUrl": "http://localhost:4701/sitemap.xml",
+    "llms": false,
+    "llmsLines": 0,
+    "notFoundAnswers404": true
+  },
+  "speed": [
+    {
+      "strategy": "mobile",
+      "performance": 94,
+      "accessibility": 94,
+      "bestPractices": 96,
+      "seo": 100,
+      "firstPaintMs": 1465,
+      "mainContentMs": 3031,
+      "layoutShift": 0.004,
+      "pageKB": 141,
+      "runs": 3,
+      "performanceRange": [
+        0,
+        96
+      ]
+    },
+    {
+      "strategy": "desktop",
+      "performance": 100,
+      "accessibility": 94,
+      "bestPractices": 96,
+      "seo": 100,
+      "firstPaintMs": 468,
+      "mainContentMs": 468,
+      "layoutShift": 0.003,
+      "pageKB": 141,
+      "runs": 3,
+      "performanceRange": [
+        99,
+        100
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "path": "/",
+      "status": 200,
+      "title": "MajesTEA Marketing — NamasTEA! We Got Your Back.",
+      "description": "MajesTEA Marketing — A TEA-M of marketing enthusiasts. Brand Promotion, Video Marketing, Web Development, SEO, Social Media, and more. NamasTEA!",
+      "canonical": null,
+      "shareImage": false,
+      "lang": "en",
+      "h1s": 1,
+      "images": 0,
+      "imagesWithoutAlt": 0,
+      "noindex": false,
+      "schema": [],
+      "issues": [
+        "no canonical address",
+        "no share image",
+        "no structured data"
+      ]
+    }
+  ],
+  "summary": {
+    "pages": 1,
+    "pagesWithIssues": 1,
+    "schemaTypes": []
+  }
+}

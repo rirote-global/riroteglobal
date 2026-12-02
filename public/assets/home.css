@@ -125,7 +125,9 @@
 
 @media (min-width: 760px) {
   .hx-show { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 48px; align-items: center; }
-  .hx-gallery { grid-auto-columns: min(60vw, 560px); gap: 24px; }
+  /* Room after the last card so it can reach the left edge like the others; without it the last dot scrolled
+     to the same place as the one before it. Cards are a fixed width here, so the padding does not resize them. */
+  .hx-gallery { grid-auto-columns: min(60vw, 560px); gap: 24px; padding-right: max(var(--gut), calc(100% - min(60vw, 560px) - var(--gut))); }
   .hx-teaser-grid { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 56px; align-items: start; }
   .hx-ladder li { grid-template-columns: 120px minmax(0, 5fr) minmax(0, 6fr); align-items: center; gap: 24px; }
   .hx-proof { grid-template-columns: 120px minmax(0, 1fr); gap: 24px; padding: 22px; }

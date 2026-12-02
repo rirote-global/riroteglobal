@@ -108,6 +108,13 @@ const ANGARAA: ServiceProof = {
   link: caseLink('angaraa-charcoal-website'),
 };
 
+const MAJESTEA: ServiceProof = {
+  kicker: 'Case study · Marketing agency, Jaipur',
+  title: 'MajesTEA: a marketing agency’s website, told as a cup of tea',
+  text: 'A redesign for a Jaipur marketing agency: a scroll story with a kettle and a glass of chai, rebuilt on Astro with every heading and line of the old site kept for search.',
+  link: caseLink('majestea-marketing-website'),
+};
+
 const SHOPIFY: ServiceProof = {
   kicker: 'Case study · E-commerce',
   title: 'Shopify stores built, sped up and automated',
@@ -148,7 +155,7 @@ export const SERVICES: Service[] = [
       { title: 'Launch and support', text: 'We put it live, watch it and fix issues afterwards, so the people who built it are the ones who keep it running.' },
     ],
     found: true,
-    proof: [UNIFIED_ERP, NIMNIM, MULTI_SERVICE, ANGARAA, SHOPIFY],
+    proof: [UNIFIED_ERP, NIMNIM, MULTI_SERVICE, ANGARAA, MAJESTEA, SHOPIFY],
     faq: [
       { question: 'Can you take over a product another team built?', answer: 'Yes. We start by stabilising what is live: infrastructure, urgent bugs and security. Then we plan improvements or a revamp that keeps the product running for its users, as we did for NimNim.' },
       { question: 'Do you build MVPs or only large platforms?', answer: 'Both. We scope a first version around the one outcome the business needs, and design the data model and APIs so the product can grow without a rewrite.' },

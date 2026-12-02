@@ -80,6 +80,7 @@ export const SHOWCASE: ShowcaseTab[] = [
 /** How each case looks on its homepage work card. Cases not listed here are not on the homepage. */
 export const WORK_CARDS: Array<{ slug: string; line?: string; visual: { kind: 'image'; src: string; alt: string } | { kind: 'nimnim' } | { kind: 'infra' } | { kind: 'delivery' } | { kind: 'number'; value: string; label: string; tone: string } }> = [
   { slug: 'angaraa-charcoal-website', line: 'Designed and developed by us, on Astro.', visual: { kind: 'image', src: '/assets/home/angaraa-live.webp', alt: 'The new ANGARAA website' } },
+  { slug: 'majestea-marketing-website', line: 'Redesigned and rebuilt by us, on Astro.', visual: { kind: 'image', src: '/assets/home/majestea-live.webp', alt: 'The new MajesTEA website' } },
   { slug: 'nimnim', visual: { kind: 'nimnim' } },
   { slug: 'unified-erp-service-platform', visual: { kind: 'infra' } },
   { slug: 'multi-service-delivery-platform', visual: { kind: 'delivery' } },

@@ -18,8 +18,12 @@ export interface Props {
   afterNote?: string;
   /** Leave out the link to the case study (when the table is on that page). */
   hideLink?: boolean;
+  /** Show the phone speed score and main-content time. Turn off when the runs disagreed too much to compare. */
+  speed?: boolean;
+  /** Replaces the "measured on <address> on <date>" sentence, e.g. when both sites were measured from their files. */
+  measuredNote?: string;
 }
-const { name, caseSlug, before, after, afterNote, hideLink = false } = Astro.props;
+const { name, caseSlug, before, after, afterNote, hideLink = false, speed = true, measuredNote } = Astro.props;
 
 const phone = (r: Report) => r.speed.find((s) => s.strategy === 'mobile' && !s.error);
 const secs = (ms?: number) => (ms == null ? null : `${(ms / 1000).toFixed(1)} s`);
@@ -28,9 +32,12 @@ const listed = (r: Report) => (r.site_files.sitemap ? String(r.pages.length) : '
 const schema = (r: Report) => (r.summary.schemaTypes.length ? r.summary.schemaTypes.filter((t) => t !== 'BreadcrumbList').join(', ') : 'None');
 const [bp, ap] = [phone(before), phone(after)];
 
-const rows: Array<[label: string, old: string | null, now: string | null]> = [
+const speedRows: Array<[label: string, old: string | null, now: string | null]> = [
   ['Speed score on a phone', bp?.performance != null ? `${bp.performance}` : null, ap?.performance != null ? `${ap.performance}` : null],
   ['Main content shows on a phone', secs(bp?.mainContentMs), secs(ap?.mainContentMs)],
+];
+const rows: Array<[label: string, old: string | null, now: string | null]> = [
+  ...(speed ? speedRows : []),
   ['Page size', bp?.pageKB != null ? `${bp.pageKB} KB` : null, ap?.pageKB != null ? `${ap.pageKB} KB` : null],
   ['Pages listed for search engines', listed(before), listed(after)],
   ['Structured data Google reads', schema(before), schema(after)],
@@ -57,8 +64,8 @@ const host = (url: string) => new URL(url).host;
     </table>
   </div>
   <p class="ba-note">
-    Old site measured on {host(before.site)} on {date(before.checkedAt)}. New site measured on {host(after.site)} on {date(after.checkedAt)}{afterNote ? `, ${afterNote}` : ''}.
-    Speed is the median of three Google Lighthouse runs.
+    {measuredNote ?? `Old site measured on ${host(before.site)} on ${date(before.checkedAt)}. New site measured on ${host(after.site)} on ${date(after.checkedAt)}${afterNote ? `, ${afterNote}` : ''}.`}
+    {speed && 'Speed is the median of three Google Lighthouse runs.'}
     {!hideLink && <a href={caseUrl(caseSlug)}>Read the {name} case study →</a>}
   </p>
 </div>

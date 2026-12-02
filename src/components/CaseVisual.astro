@@ -1,7 +1,7 @@
 ---
 // The picture for a case study page, chosen by slug. Cases without one render nothing.
 // NimNim: the full protection story. Infrastructure group: a drawing (NDA). Delivery: three services,
-// one platform. ANGARAA: the live site on laptop and phone, plus the measured before-and-after table.
+// one platform. ANGARAA and MajesTEA: the live site on laptop and phone, plus the measured before-and-after table.
 import ShieldStory from './ShieldStory.astro';
 import NimnimNumbers from './nimnim/NimnimNumbers.astro';
 import NimnimRateLimit from './nimnim/NimnimRateLimit.astro';
@@ -11,6 +11,8 @@ import DeliveryIllustration from './DeliveryIllustration.astro';
 import BeforeAfter from './BeforeAfter.astro';
 import angaraaBefore from '../data/launch-reports/angaraa-before.json';
 import angaraaAfter from '../data/launch-reports/angaraa-after.json';
+import majesteaBefore from '../data/launch-reports/majestea-before.json';
+import majesteaAfter from '../data/launch-reports/majestea-after.json';
 export interface Props { slug: string; }
 const { slug } = Astro.props;
 ---
@@ -65,5 +67,18 @@ const { slug } = Astro.props;
       <figure class="cv-phone"><img src="/assets/home/angaraa-phone.webp" alt="The ANGARAA website on a phone" width="520" height="1000" loading="lazy" decoding="async"></figure>
     </div>
     <BeforeAfter name="ANGARAA" caseSlug="angaraa-charcoal-website" before={angaraaBefore} after={angaraaAfter} afterNote="its preview address before launch" hideLink />
+  </section>
+)}
+{slug === 'majestea-marketing-website' && (
+  <section class="case-visual" aria-labelledby="cv-h">
+    <p class="eyebrow">The live site</p>
+    <h2 class="section-title" id="cv-h" style="margin-top:12px">A story you scroll through.</h2>
+    <div class="cv-devices">
+      <figure class="cv-browser"><span class="cv-chrome" aria-hidden="true"><i></i><i></i><i></i><em>majesteamarketing.com</em></span><img src="/assets/home/majestea-live.webp" alt="The MajesTEA website on a laptop: “We got your back.” beside a kettle on the boil and a smiling glass of chai" width="1440" height="900" loading="lazy" decoding="async"></figure>
+      <figure class="cv-phone"><img src="/assets/home/majestea-phone.webp" alt="The MajesTEA website on a phone: the services card above a chai carrier of three glasses" width="520" height="1000" loading="lazy" decoding="async"></figure>
+    </div>
+    {/* Speed rows left out: the old page's intro made one in three phone runs unmeasurable, so its score swung from 89 to 94 between runs. */}
+    <BeforeAfter name="MajesTEA" caseSlug="majestea-marketing-website" before={majesteaBefore} after={majesteaAfter} speed={false} hideLink
+      measuredNote="Both sites were measured on 2 December 2026 from their original files, served the same way, because the old site is no longer online." />
   </section>
 )}
