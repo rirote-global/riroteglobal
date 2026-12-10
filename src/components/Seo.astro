@@ -14,12 +14,14 @@ export interface Props {
   twitterTitle?: string;
   twitterDescription?: string;
   image?: ShareImage;
+  /** og:type; blog posts pass "article". */
+  type?: 'website' | 'article';
   noindex?: boolean;
   schema?: SchemaNode[];
 }
 
 const {
-  title, path = '/', description, noindex = false, schema = [],
+  title, path = '/', description, type = 'website', noindex = false, schema = [],
   image = SITE.defaultImage,
 } = Astro.props;
 const ogTitle = Astro.props.ogTitle ?? title;
@@ -40,7 +42,7 @@ const jsonLd = schema.length ? JSON.stringify({ '@context': 'https://schema.org'
     <link rel="canonical" href={canonical}>
     <meta property="og:title" content={ogTitle}>
     {ogDescription && <meta property="og:description" content={ogDescription}>}
-    <meta property="og:type" content="website">
+    <meta property="og:type" content={type}>
     <meta property="og:url" content={canonical}>
     <meta property="og:image" content={imageUrl}>
     <meta property="og:image:width" content={String(image.width)}>

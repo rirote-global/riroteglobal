@@ -98,6 +98,34 @@ export function article(input: { path: string; headline: string; description: st
   };
 }
 
+/** Blog post, with the dates and named author the post page shows. */
+export function blogPosting(input: {
+  path: string;
+  headline: string;
+  description: string;
+  datePublished: string;
+  dateModified?: string;
+  author: string;
+  tags?: string[];
+}): SchemaNode {
+  const url = absoluteUrl(input.path);
+  return {
+    '@type': 'BlogPosting',
+    '@id': `${url}#article`,
+    headline: input.headline,
+    description: input.description,
+    url,
+    mainEntityOfPage: { '@id': `${url}#webpage` },
+    image: absoluteUrl(SITE.defaultImage.path),
+    datePublished: input.datePublished,
+    dateModified: input.dateModified ?? input.datePublished,
+    author: { '@type': 'Person', name: input.author, worksFor: organizationRef() },
+    publisher: namedOrganization(),
+    ...(input.tags?.length && { keywords: input.tags.join(', ') }),
+    inLanguage: 'en',
+  };
+}
+
 /** A product of ours that has no hand-built page, using only what its page says. */
 export function softwareApplication(input: {
   path: string;

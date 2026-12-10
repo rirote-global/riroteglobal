@@ -5,7 +5,7 @@ import { SITE } from '../data/site';
 
 export interface Props {
   /** Highlights the matching link. */
-  current?: 'services' | 'projects' | 'products' | 'about' | 'contact';
+  current?: 'services' | 'projects' | 'products' | 'blog' | 'about' | 'contact';
   /** The call-to-action button. Defaults to "Start a project"; pass false to hide it (the contact page). */
   cta?: { href: string; label: string } | false;
 }
@@ -17,6 +17,7 @@ const links = [
   { href: '/services', label: 'Services', key: 'services' },
   { href: '/products', label: 'Products', key: 'products' },
   { href: SITE.designsUrl, label: 'Designs', key: 'designs' },
+  { href: '/blog', label: 'Blog', key: 'blog' },
   { href: '/about', label: 'About', key: 'about' },
   { href: '/contact', label: 'Contact', key: 'contact' },
 ];

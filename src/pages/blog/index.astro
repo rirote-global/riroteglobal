@@ -1,0 +1,60 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Crumbs from '../../components/Crumbs.astro';
+import Cta from '../../components/Cta.astro';
+import { breadcrumbs, itemList, webPage } from '../../lib/schema';
+import { BLOG_PATH, BLOG_POSTS } from '../../lib/blog';
+
+const seo = {
+  title: 'Technical Blog: ERPNext, Cloud & AI Automation | Rirote Global',
+  path: BLOG_PATH,
+  description: 'Technical notes from real client work: ERPNext integration, AWS cost and security, Node.js in production, WhatsApp and AI automation.',
+  schema: [
+    webPage({ path: BLOG_PATH, name: 'Blog', type: 'CollectionPage' as const }),
+    breadcrumbs(['Home', '/'], ['Blog', BLOG_PATH]),
+    itemList(BLOG_POSTS.map((p) => ({ name: p.title, path: p.path }))),
+  ],
+};
+
+const dateLabel = (iso: string): string =>
+  new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-GB', {
+    day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC',
+  });
+---
+<BaseLayout seo={seo} nav={{ current: 'blog' }}>
+<main id="main">
+  <section class="page-hero">
+    <div class="hero-content">
+      <Crumbs items={[['Home', '/'], ['Blog']]} />
+      <p class="eyebrow">Technical Blog</p>
+      <h1 class="page-title">Notes from <span>real systems.</span></h1>
+      <p class="page-sub">ERPNext integration, cloud cost and security, Node.js in production, WhatsApp and AI automation — written from client work, with the numbers we actually saw.</p>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="posts-title">
+    <div class="wrap">
+      <p class="eyebrow">Latest posts</p>
+      <h2 class="section-title" id="posts-title" style="margin-top:12px">Read the latest.</h2>
+      <div class="blog-list">
+        {BLOG_POSTS.map((post) => (
+          <article class="blog-card">
+            <p class="blog-card-meta">
+              <time datetime={post.date}>{dateLabel(post.date)}</time>
+              {post.tags.length ? <span> · {post.tags.join(' · ')}</span> : null}
+            </p>
+            <h3><a href={post.path}>{post.title}</a></h3>
+            <p>{post.description}</p>
+            <p class="blog-card-go"><a href={post.path}>Read the post →</a></p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <Cta eyebrow="Your Project" title="Have a problem like these?" body="Tell us what you're working on and what is getting in the way. We'll get back to you as soon as we can.">
+    <a href="/contact" class="btn-primary">Start a Conversation</a>
+    <a href="/services" class="btn-outline">See Our Services</a>
+  </Cta>
+</main>
+</BaseLayout>
