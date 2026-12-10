@@ -8,41 +8,49 @@ author: Rishabh Sisodiya
 tags: [Cloud & DevOps, AWS, Node.js]
 ---
 
-The [NimNim laundry platform](/projects/nimnim) runs on-demand laundry and dry cleaning across Boston, New York and Miami, with six apps working together: website, partner, driver, buildings, admin, and the API behind them.
+The [NimNim laundry platform](/projects/nimnim) does on-demand laundry and dry cleaning in Boston, New York and Miami. Six apps run the whole thing: the website, partner app, driver app, buildings app, admin, and the API sitting behind all of them.
 
-When we took it on, those six apps ran on two EC2 servers as development servers. There was no process manager and no memory buffer. A firewall audit found the database port and internal app ports reachable from the internet, bypassing Cloudflare entirely. And when a memory spike crashed a server, every app stayed down until someone restarted it by hand.
+When we first looked at the servers, I'll be honest, it was a bit scary. The apps were running as development servers on EC2. No process manager. No memory buffer. We audited the firewall and found the database port open to the internet, along with internal app ports. Cloudflare was in front of the site, but anyone who knew the server address could just walk around it.
 
-That is the part founders recognise: the platform works, customers are ordering, and underneath it everything depends on nobody touching it wrong.
+And if a memory spike took a server down, everything stayed down. Someone had to notice, log in, and restart things by hand.
 
-## What we changed
+The platform was live the whole time. Customers ordering, drivers moving. That's what makes this kind of cleanup tricky. You can't switch it off for a weekend and rebuild it properly.
 
-We moved the whole stack onto one hardened server per environment — production and development — down from four servers to two. This is the same [cloud and DevOps work](/services/cloud-devops) we do for other live platforms: faster, safer and cheaper hosting, without taking the software offline.
+## What we actually changed
 
-- The five web apps are now prebuilt files served by Nginx, instead of running as Node processes.
-- The API restarts itself after a crash or reboot.
-- A swap buffer absorbs memory spikes instead of letting one take the server down.
-- The firewall allows only web traffic through Cloudflare, plus SSH from known addresses. MongoDB is closed to the internet, and slow queries were optimised.
-- The real visitor address now passes through Cloudflare and Nginx, so rate limiting treats each person as themselves — before, every visitor arrived looking like Cloudflare's single address, so one limit covered everybody at once.
+We got it down to one hardened server per environment. Production on one, development on another. Four servers became two.
 
-All of it was done while customers kept ordering. There was no maintenance window to hide behind.
+The five web apps don't run as Node processes anymore. We build them once and Nginx serves the files. Simple, and it freed up a lot of memory. The API now restarts itself if it crashes or the server reboots. There's a swap buffer too, so a memory spike slows things down instead of killing the box.
 
-## The numbers
+Firewall-wise, only web traffic through Cloudflare gets in now, plus SSH from addresses we know. MongoDB is closed off from the internet completely. We also fixed some slow queries while we were in there.
 
-- Memory the full stack needs: **4.4 GB → 0.66 GB (85% less)**
-- Servers, production and dev: **4 → 2**
-- AWS bill: **50% lower**
-- API response time: **50% faster**
+One fix I liked: passing the real visitor IP through Cloudflare and Nginx. Before that, every visitor looked like they were coming from Cloudflare's address. So rate limiting was useless. One limit, shared by everybody. Now the API can tell people apart.
 
-## Then the attack
+This is the [cloud and DevOps work](/services/cloud-devops) we end up doing for most live platforms, honestly. Nothing fancy. Just making the setup boring and predictable.
 
-A script tried to flood the platform with fake customer accounts — one new sign-up request every second, for 8 to 10 hours, millions of requests in total. Cloudflare Bot Fight Mode, custom rules and DDoS protection blocked a lot of it, but the script kept changing its IP address, so some requests still got through.
+## The numbers, after
 
-The sign-up API had no rate limit and no phone check. We added both, in the API itself — the kind of backend hardening that belongs in [full-stack development](/services/full-stack-development), not bolted on afterwards. With Cloudflare in front and those checks behind it, fake account creation stopped — and real customers still sign up normally.
+- Memory for the full stack: 4.4 GB down to 0.66 GB
+- Servers: 4 down to 2
+- AWS bill: half of what it was
+- API responses: about 50% faster
 
-## The lesson
+And orders kept coming in while we did it. No maintenance window, no "we'll be back soon" page.
 
-Most of this work was not new technology. It was closing doors that should never have been open, giving the server a way to recover on its own, and making the apps boring to run: prebuilt files, a buffer, a restart.
+## Then someone tried to flood the sign-ups
 
-If your platform is live, taking orders, and held together by manual restarts and hope, that is exactly the point to fix it — before the spike or the script finds it first.
+A script started creating fake customer accounts. One request every second. It ran for 8 to 10 hours, so we're talking millions of requests.
 
-**Let's automate your business.** If this sounds like your platform, [talk to us](/contact).
+Cloudflare blocked a good chunk of it. Bot Fight Mode, custom rules, DDoS protection, all of that helped. But the script kept rotating IP addresses, and some requests still got through. The weak point was our own sign-up API. It had no rate limit and no phone verification. Anyone could call it as fast as they wanted.
+
+So we fixed it in the API itself. Rate limit on sign-ups, phone check before an account gets created. That stopped the fake accounts. Real customers didn't notice anything, which is how it should be.
+
+I'd say this is where [full-stack development](/services/full-stack-development) earns its keep. Security can't only live in Cloudflare settings. The API has to protect itself too.
+
+## What I took from this
+
+None of this was new technology. No re-architecture, no shiny tools. We closed ports that should never have been open, made the server recover on its own, and stopped running production like a dev setup.
+
+If your platform is live and someone on your team is restarting servers by hand, that's the sign. Fix it before a traffic spike or a script like this one finds it for you.
+
+If that sounds familiar, [talk to us](/contact). Let's automate your business.
