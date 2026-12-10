@@ -1,7 +1,7 @@
 // Blog posts live as Markdown in src/pages/blog/. This reads their frontmatter so the
 // /blog index and /llms.txt list the same posts the sitemap picks up from the glob there.
 export interface BlogPost {
-  /** Site path, e.g. /blog/how-we-cut-nimnims-aws-bill-50-percent */
+  /** Site path, e.g. /blog/how-we-cut-nimnim-laundry-aws-bill-by-50-percent */
   path: string;
   title: string;
   description: string;
