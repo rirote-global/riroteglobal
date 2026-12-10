@@ -1,0 +1,85 @@
+---
+// Layout for blog posts written in Markdown (src/pages/blog/*.md).
+// Frontmatter: title, description, date (YYYY-MM-DD); optional seoTitle, author, tags, updated.
+import BaseLayout from './BaseLayout.astro';
+import Crumbs from '../components/Crumbs.astro';
+import Cta from '../components/Cta.astro';
+import { blogPosting, breadcrumbs, webPage } from '../lib/schema';
+
+interface Frontmatter {
+  title: string;
+  description: string;
+  /** Shorter title tag; defaults to "<title> | Rirote Global". */
+  seoTitle?: string;
+  /** Written as YYYY-MM-DD; Astro may hand it over as a Date or an ISO timestamp string. */
+  date: Date | string;
+  updated?: Date | string;
+  author?: string;
+  tags?: string[];
+  /** Short breadcrumb label; defaults to the full title. */
+  crumb?: string;
+}
+
+const fm = Astro.props.frontmatter as Frontmatter;
+const path = Astro.url.pathname.replace(/\.html$/, '').replace(/\/$/, '') || '/';
+const author = fm.author ?? 'Rirote Global';
+const tags = fm.tags ?? [];
+const crumb = fm.crumb ?? fm.title;
+
+const toIso = (value: Date | string, field: string): string => {
+  const iso = (value instanceof Date ? value.toISOString() : String(value)).slice(0, 10);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(iso) || Number.isNaN(new Date(`${iso}T00:00:00Z`).getTime())) {
+    throw new Error(`${path}: "${field}" must be a YYYY-MM-DD date`);
+  }
+  return iso;
+};
+const dateIso = toIso(fm.date, 'date');
+const updatedIso = fm.updated ? toIso(fm.updated, 'updated') : undefined;
+const dateLabel = new Date(`${dateIso}T00:00:00Z`).toLocaleDateString('en-GB', {
+  day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC',
+});
+
+const seo = {
+  title: fm.seoTitle ?? `${fm.title} | Rirote Global`,
+  path,
+  description: fm.description,
+  type: 'article' as const,
+  schema: [
+    webPage({ path, name: fm.title }),
+    blogPosting({
+      path,
+      headline: fm.title,
+      description: fm.description,
+      datePublished: dateIso,
+      dateModified: updatedIso,
+      author,
+      tags,
+    }),
+    breadcrumbs(['Home', '/'], ['Blog', '/blog'], [crumb, path]),
+  ],
+};
+---
+<BaseLayout seo={seo} nav={{ current: 'blog' }}>
+<main id="main">
+  <section class="page-hero blog-hero">
+    <div class="hero-content">
+      <Crumbs items={[['Home', '/'], ['Blog', '/blog'], [crumb]]} />
+      <p class="eyebrow">Blog{tags.length ? ` · ${tags.join(' · ')}` : ''}</p>
+      <h1 class="blog-title">{fm.title}</h1>
+      <p class="page-sub blog-meta">By {author} · <time datetime={dateIso}>{dateLabel}</time></p>
+    </div>
+  </section>
+
+  <section class="section blog-body">
+    <article class="prose">
+      <slot />
+    </article>
+    <p class="blog-back"><a href="/blog">← All posts</a></p>
+  </section>
+
+  <Cta eyebrow="Your Project" title="Have a platform like this?" body="Tell us what you are building and what is getting in the way. We will get back to you as soon as we can.">
+    <a href="/contact" class="btn-primary">Start a Conversation</a>
+    <a href="/services" class="btn-outline">See Our Services</a>
+  </Cta>
+</main>
+</BaseLayout>

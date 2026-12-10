@@ -5,6 +5,7 @@ import { absoluteUrl, SITE } from '../data/site';
 import { SERVICES, SERVICES_PATH, serviceUrl } from '../data/services';
 import { CASES, caseUrl, PROJECTS_PATH } from '../data/cases';
 import { PRODUCTS, type Product } from '../data/products';
+import { BLOG_PATH, BLOG_POSTS } from './blog';
 
 const link = (name: string, path: string, text?: string): string =>
   `- [${name}](${absoluteUrl(path)})${text ? `: ${text}` : ''}`;
@@ -53,6 +54,11 @@ export const llmsText = (): string =>
     '',
     link('All case studies', PROJECTS_PATH),
     ...CASES.map((c) => link(c.name, caseUrl(c.slug), c.description)),
+    '',
+    '## Blog',
+    '',
+    link('All posts', BLOG_PATH, 'technical notes from client work: ERPNext integration, cloud cost and security, AI and WhatsApp automation'),
+    ...BLOG_POSTS.map((p) => link(p.title, p.path, p.description)),
     '',
     '## Designs',
     '',
