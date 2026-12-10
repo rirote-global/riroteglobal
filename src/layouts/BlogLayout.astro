@@ -16,12 +16,15 @@ interface Frontmatter {
   updated?: Date | string;
   author?: string;
   tags?: string[];
+  /** Short breadcrumb label; defaults to the full title. */
+  crumb?: string;
 }
 
 const fm = Astro.props.frontmatter as Frontmatter;
 const path = Astro.url.pathname.replace(/\.html$/, '').replace(/\/$/, '') || '/';
 const author = fm.author ?? 'Rirote Global';
 const tags = fm.tags ?? [];
+const crumb = fm.crumb ?? fm.title;
 
 const toIso = (value: Date | string, field: string): string => {
   const iso = (value instanceof Date ? value.toISOString() : String(value)).slice(0, 10);
@@ -52,7 +55,7 @@ const seo = {
       author,
       tags,
     }),
-    breadcrumbs(['Home', '/'], ['Blog', '/blog'], [fm.title, path]),
+    breadcrumbs(['Home', '/'], ['Blog', '/blog'], [crumb, path]),
   ],
 };
 ---
@@ -60,7 +63,7 @@ const seo = {
 <main id="main">
   <section class="page-hero blog-hero">
     <div class="hero-content">
-      <Crumbs items={[['Home', '/'], ['Blog', '/blog'], ['Post']]} />
+      <Crumbs items={[['Home', '/'], ['Blog', '/blog'], [crumb]]} />
       <p class="eyebrow">Blog{tags.length ? ` · ${tags.join(' · ')}` : ''}</p>
       <h1 class="blog-title">{fm.title}</h1>
       <p class="page-sub blog-meta">By {author} · <time datetime={dateIso}>{dateLabel}</time></p>

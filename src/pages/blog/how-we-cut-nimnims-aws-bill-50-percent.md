@@ -6,6 +6,7 @@ description: "How we stabilised the NimNim laundry platform: 4 servers to 2, AWS
 date: 2026-12-10
 author: Rishabh Sisodiya
 tags: [Cloud & DevOps, AWS, Node.js]
+crumb: "NimNim's AWS bill"
 ---
 
 The [NimNim laundry platform](/projects/nimnim) does on-demand laundry and dry cleaning in Boston, New York and Miami. Six apps run the whole thing: the website, partner app, driver app, buildings app, admin, and the API sitting behind all of them.
