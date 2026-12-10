@@ -37,11 +37,11 @@ This is the [cloud and DevOps work](/services/cloud-devops) we end up doing for 
 
 And orders kept coming in while we did it. No maintenance window, no "we'll be back soon" page.
 
-## Then someone tried to flood the sign-ups
+## Then a hacker tried to flood the sign-ups
 
-A script started creating fake customer accounts. One request every second. It ran for 8 to 10 hours, so we're talking millions of requests.
+A hacker pointed a script at our sign-up API and started creating fake customer accounts. One request every second. They kept it running for 8 to 10 hours, so we're talking millions of requests.
 
-Cloudflare blocked a good chunk of it. Bot Fight Mode, custom rules, DDoS protection, all of that helped. But the script kept rotating IP addresses, and some requests still got through. The weak point was our own sign-up API. It had no rate limit and no phone verification. Anyone could call it as fast as they wanted.
+Cloudflare blocked a good chunk of it. Bot Fight Mode, custom rules, DDoS protection, all of that helped. But they kept rotating IP addresses to get around the blocks, and some requests still got through. The weak point was our own sign-up API. It had no rate limit and no phone verification. Anyone could call it as fast as they wanted.
 
 So we fixed it in the API itself. Rate limit on sign-ups, phone check before an account gets created. That stopped the fake accounts. Real customers didn't notice anything, which is how it should be.
 
@@ -51,6 +51,6 @@ I'd say this is where [full-stack development](/services/full-stack-development)
 
 None of this was new technology. No re-architecture, no shiny tools. We closed ports that should never have been open, made the server recover on its own, and stopped running production like a dev setup.
 
-If your platform is live and someone on your team is restarting servers by hand, that's the sign. Fix it before a traffic spike or a script like this one finds it for you.
+If your platform is live and someone on your team is restarting servers by hand, that's the sign. Fix it before a traffic spike, or a hacker like this one, finds it for you.
 
 If that sounds familiar, [talk to us](/contact). Let's automate your business.
