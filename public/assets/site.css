@@ -1183,6 +1183,11 @@ footer { background: #0B1626; }
 .sv-card.lead .sv-ico { background: #27C6E6; } .sv-card.lead .sv-ico svg { stroke: #0E1B2E; }
 .sv-card.lead .sv-inc { border-top-color: #22344F; } .sv-card.lead .sv-inc li::before, .sv-card.lead .sv-go { color: #27C6E6; background-color: transparent; }
 .sv-card.lead .sv-inc li::before { background: #27C6E6; }
+@media (min-width: 760px) {
+  /* Full width, so the other six cards fill the 2- and 3-column grids. */
+  .sv-card.lead { grid-column: 1 / -1; }
+  .sv-card.lead .sv-inc { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 .sv-steps { list-style: none; display: grid; gap: 12px; margin-top: 28px; counter-reset: s; }
 .sv-steps li { counter-increment: s; position: relative; padding: 22px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); }
 .sv-steps li::before { content: counter(s, decimal-leading-zero); display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--wire); color: #0E1B2E; font: 600 14px var(--sans); margin-bottom: 12px; }

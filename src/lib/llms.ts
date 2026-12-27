@@ -29,7 +29,7 @@ export const llmsText = (): string =>
   [
     `# ${SITE.name}`,
     '',
-    `> ${SITE.name} is a software company in ${SITE.legal.city}, ${SITE.legal.state}, ${SITE.legal.country}. It builds websites, web apps and SaaS products, AI assistants and automations, ERP integrations and cloud infrastructure for businesses in India, the United States and the Middle East. Its own products are ${productNames.slice(0, -1).join(', ')} and ${productNames.at(-1)}. Contact: ${SITE.email}.`,
+    `> ${SITE.name} is a software company in ${SITE.legal.city}, ${SITE.legal.state}, ${SITE.legal.country}. It builds websites, web apps and SaaS products, AI assistants and automations, ERP setup and integrations, and cloud infrastructure for businesses in India, the United States and the Middle East. Its own products are ${productNames.slice(0, -1).join(', ')} and ${productNames.at(-1)}. Contact: ${SITE.email}.`,
     '',
     'Every website it builds is made to be found by people, Google and AI assistants: fast static pages, search-ready structured data, an llms.txt file like this one, and the business set up on ChatGPT\'s Business Hub.',
     '',

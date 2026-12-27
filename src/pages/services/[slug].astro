@@ -18,6 +18,7 @@ export function getStaticPaths() {
 const { service } = Astro.props as { service: Service };
 const path = serviceUrl(service.slug);
 const related = service.related.map(serviceBySlug).filter((s): s is Service => Boolean(s));
+const steps = service.steps ?? SERVICE_STEPS;
 const talk = contactUrl({ service: service.name });
 
 const seo = {
@@ -50,14 +51,14 @@ const seo = {
   <section class="band whoband">
     <div class="wrap"><div class="svp-pull" data-reveal>
       <p class="eyebrow">Who does the work</p>
-      <p class="whotext">Engineers who worked at multinational companies, building for clients around the world. The people who plan your project also build and run it. <a href="/about">More about us →</a></p>
+      <p class="whotext">{service.who ?? 'Engineers who worked at multinational companies, building for clients around the world. The people who plan your project also build and run it.'} <a href="/about">More about us →</a></p>
     </div></div>
   </section>
 
   <section class="band dark" aria-labelledby="proof-title">
     <div class="wrap">
       <p class="eyebrow">Proof</p>
-      <h2 class="section-title" id="proof-title" style="margin-top:12px">Work that shows it</h2>
+      <h2 class="section-title" id="proof-title" style="margin-top:12px">{service.proofTitle ?? 'Work that shows it'}</h2>
       <div class="pf-grid">{service.proof.map((p, i) => <ProofCard proof={p} lead={i === 0} />)}</div>
     </div>
   </section>
@@ -99,8 +100,8 @@ const seo = {
     <div class="wrap">
       <p class="eyebrow">Process</p>
       <h2 class="section-title" id="steps-title" style="margin-top:12px">How we work</h2>
-      <ol class="svp-line">{SERVICE_STEPS.map((step) => <li data-reveal><b>{step.title}</b><p>{step.text}</p></li>)}</ol>
-      <p class="sv-same">The same team at every step. No hand-offs.</p>
+      <ol class="svp-line">{steps.map((step) => <li data-reveal><b>{step.title}</b><p>{step.text}</p></li>)}</ol>
+      <p class="sv-same">{service.stepsNote ?? 'The same team at every step. No hand-offs.'}</p>
     </div>
   </section>
 
