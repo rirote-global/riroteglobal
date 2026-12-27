@@ -40,14 +40,26 @@ export interface Service {
   related: string[];
   /** Shows the "Found Everywhere" section (components/FoundEverywhere.astro, data/found.ts). */
   found?: boolean;
+  /** Replaces the standard "Who does the work" text, for services delivered with specialists. */
+  who?: string;
+  /** Replaces the "Work that shows it" heading. */
+  proofTitle?: string;
+  /** Replaces SERVICE_STEPS and the "same team" line under them. */
+  steps?: ServiceStep[];
+  stepsNote?: string;
   /** Optional row linking to the design gallery (designs.riroteglobal.com). */
   designs?: { title: string; text: string; links: Array<{ path: string; label: string; text: string }> };
 }
 
+export interface ServiceStep {
+  title: string;
+  text: string;
+}
+
 export const serviceUrl = (slug: string): string => `${SERVICES_PATH}/${slug}`;
 
-/** How every engagement runs, shown on each service page. */
-export const SERVICE_STEPS: Array<{ title: string; text: string }> = [
+/** How engagements run, shown on each service page unless the service sets its own `steps`. */
+export const SERVICE_STEPS: ServiceStep[] = [
   { title: 'Understand', text: 'We start from what has to change for the business: the problem, the people who will use the software and the systems it must connect to.' },
   { title: 'Decide', text: 'What the software must do, and the trade-offs, are written down and agreed before building, so nobody has to guess later.' },
   { title: 'Build', text: 'Small releases you can see and test, with security, monitoring and performance built in rather than added at the end.' },
@@ -198,6 +210,41 @@ export const SERVICES: Service[] = [
     related: ['full-stack-development', 'dedicated-engineers', 'cloud-devops'],
   },
   {
+    slug: 'erp-implementation',
+    name: 'ERP Setup & Implementation',
+    techName: 'ERP implementation',
+    heading: ['ERP Setup &', 'Implementation'],
+    metaTitle: 'ERP Implementation, Setup & Support | Rirote Global',
+    description: 'We set up ERP for growing businesses: accounts, purchasing, stock, sales and reports in one system, with data migration, staff training and support.',
+    summary: 'One system for accounts, purchasing, stock and sales, set up around your business, with your data moved and your team trained.',
+    intro: 'Run accounts, purchasing, stock, sales and reports in one system instead of separate spreadsheets and tools. We help you choose what you need, set it up around the way you work, move your data across and train your team. ERPNext is our main ERP.',
+    who: 'Your project is led by Rirote Global and delivered with experienced ERP specialists. You have one point of contact from the first call to support after launch.',
+    proofTitle: 'Related ERP work',
+    includes: [
+      { title: 'Finding the right fit', text: 'We go through how you work today and agree what the ERP should do, what can wait and what should stay in another tool.' },
+      { title: 'Setup around your business', text: 'Companies, locations, users, permissions, approvals and print formats, set up to match how you work.' },
+      { title: 'Moving your data', text: 'Customers, suppliers, items and opening balances cleaned, moved and checked with you before you switch.' },
+      { title: 'Custom forms and reports', text: 'Extra fields, workflows and reports where the standard ERP doesn\'t cover what you need.' },
+      { title: 'Training your team', text: 'Sessions for each role, using your own data, so people know their daily tasks before launch.' },
+      { title: 'Support after launch', text: 'Help with questions, fixes and changes once your team is using it every day.' },
+    ],
+    steps: [
+      { title: 'Understand', text: 'We map your current process, tools and problems.' },
+      { title: 'Set up', text: 'We configure the ERP and show it to you in stages.' },
+      { title: 'Test and train', text: 'Your team tries real tasks with your data, and we fix what doesn\'t fit.' },
+      { title: 'Go live and support', text: 'We switch over on an agreed date and stay on to help.' },
+    ],
+    stepsNote: 'One point of contact at every step.',
+    proof: [UNIFIED_ERP, ERPTICK],
+    faq: [
+      { question: 'Which ERP do you use?', answer: 'Mainly ERPNext, which is open source and covers accounts, purchasing, stock, sales and more. If another system would suit you better, we will tell you.' },
+      { question: 'How long does it take?', answer: 'It depends on how many locations, modules and records you have. We agree a scope and timeline before starting, and can begin with one location or department.' },
+      { question: 'Can it work with the software we already use?', answer: 'Often, yes, if that software allows connections. A hotel, for example, may keep its booking system and use the ERP for accounts, purchasing and stock.', link: { href: '/services/erp-integration', label: 'See ERP Integration →' } },
+      { question: 'Does it handle our local tax and payroll?', answer: 'Tax is set up for the places you operate and checked with your accountant. Payroll rules vary by country, so we first check whether the ERP or a separate payroll service is the better choice.' },
+    ],
+    related: ['erp-integration', 'full-stack-development', 'technical-leadership'],
+  },
+  {
     slug: 'erp-integration',
     name: 'ERP Integration',
     techName: 'ERP integration and custom modules',
@@ -220,7 +267,7 @@ export const SERVICES: Service[] = [
       { question: 'Do you work with Frappe Cloud and self-hosted ERPNext?', answer: 'Yes. Our unified ERP platform for an infrastructure group runs across 5 ERPNext v15 sites on Frappe Cloud, and the same approach works for self-hosted installs.' },
       { question: 'Should we customise ERPNext or build a separate app?', answer: 'It depends on how far the process is from standard ERP. Small changes belong in ERPNext. A process with its own data and rules, like production tracking or field service, is often better as a separate app that syncs with ERPNext.' },
     ],
-    related: ['full-stack-development', 'ai-integration', 'technical-leadership'],
+    related: ['erp-implementation', 'full-stack-development', 'ai-integration'],
   },
   {
     slug: 'cloud-devops',

@@ -10,7 +10,7 @@ import { ENGAGEMENTS, SERVICES, SERVICES_PATH, SERVICE_STEPS, serviceUrl } from 
 const seo = {
   title: 'Software, AI & ERP Services in Jaipur | Rirote Global',
   path: SERVICES_PATH,
-  description: 'Websites and web apps, AI assistants, ERP integration, hosting and dedicated developers, from a software company in Jaipur.',
+  description: 'Websites and web apps, AI assistants, ERP setup and integration, hosting and dedicated developers, from a software company in Jaipur.',
   ogTitle: 'Services | Rirote Global',
   schema: [
     webPage({ path: SERVICES_PATH, name: 'Services', type: 'CollectionPage' }),
@@ -38,7 +38,7 @@ const ways = [...ENGAGEMENTS, { title: 'Partner on your idea', text: 'Start smal
   <section class="band" aria-labelledby="all-services">
     <div class="wrap">
       <p class="eyebrow">What we do</p>
-      <h2 class="section-title" id="all-services" style="margin-top:12px">Six ways we help.</h2>
+      <h2 class="section-title" id="all-services" style="margin-top:12px">Seven ways we help.</h2>
       <div class="sv-grid">
         {SERVICES.map((s, i) => (
           <a class:list={['sv-card', { lead: i === 0 }]} href={serviceUrl(s.slug)} data-reveal>

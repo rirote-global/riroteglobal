@@ -20,7 +20,7 @@ export function organization(): SchemaNode {
     image: absoluteUrl(SITE.defaultImage.path),
     email: SITE.email,
     description:
-      'Software company in Jaipur, India: websites and web apps (full-stack development), AI assistants and automation, ERP integration, and cloud hosting. Makers of our own software products.',
+      'Software company in Jaipur, India: websites and web apps (full-stack development), AI assistants and automation, ERP setup and integration, and cloud hosting. Makers of our own software products.',
     address: {
       '@type': 'PostalAddress',
       addressLocality: SITE.legal.city,
@@ -30,7 +30,7 @@ export function organization(): SchemaNode {
     areaServed: 'Worldwide',
     knowsAbout: [
       'Full-stack web development', 'Next.js', 'NestJS', 'Node.js', 'React',
-      'AI agents', 'LLM integration', 'ERPNext', 'Frappe', 'ERP integration',
+      'AI agents', 'LLM integration', 'ERPNext', 'Frappe', 'ERP implementation', 'ERP integration',
       'AWS', 'DevOps', 'PostgreSQL', 'Data pipelines',
     ],
     contactPoint: {
@@ -191,6 +191,8 @@ export function itemList(items: Array<{ name: string; path: string }>): SchemaNo
 export interface FaqItem {
   question: string;
   answer: string;
+  /** Optional link shown after the answer on the page (left out of the schema). */
+  link?: { href: string; label: string };
 }
 
 /** FAQPage from the same items the page shows, so the two never drift apart. */
